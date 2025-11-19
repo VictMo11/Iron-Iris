@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Project Iron Iris – One-Pager</title>
+  <style>
+    /* PALETTE (flat, minimal)
+       Background: #f3f4f6
+       Surface:    #ffffff
+       Primary:    #111827
+       Accent 1:   #2563eb
+       Accent 2:   #0f766e
+       Accent 3:   #f97316
+       Border:     #e5e7eb
+       Muted text: #6b7280
+    */
+ 
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+ 
+    body {
+      background: #f3f4f6;
+      padding: 24px;
+      color: #111827;
+    }
+ 
+    .page {
+      background: #ffffff;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 32px 40px;
+      border-radius: 16px;
+      box-shadow:
+        0 12px 32px rgba(15,23,42,0.08),
+        0 0 0 1px rgba(148,163,184,0.35);
+    }
+ 
+    h1, h2, h3 {
+      font-weight: 650;
+      color: #111827;
+    }
+ 
+    h1 {
+      font-size: 26px;
+      margin-bottom: 6px;
+    }
+ 
+    h2 {
+      font-size: 14px;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: #6b7280;
+    }
+ 
+    h3 {
+      font-size: 14px;
+      margin-bottom: 4px;
+      color: #111827;
+    }
+ 
+    p, li {
+      font-size: 13px;
+      line-height: 1.5;
+      color: #111827;
+    }
+ 
+    .subtitle {
+      font-size: 14px;
+      color: #4b5563;
+      margin-bottom: 12px;
+    }
+ 
+    .header-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid #e5e7eb;
+      padding-bottom: 12px;
+    }
+ 
+    .header-left {
+      flex: 1.6;
+    }
+ 
+    .meta-box {
+      flex: 1.1;
+      border-radius: 12px;
+      border: 1px solid #e5e7eb;
+      padding: 10px 12px;
+      background: #f9fafb;
+      font-size: 12px;
+    }
+ 
+    .meta-box h3 {
+      font-size: 13px;
+      margin-bottom: 4px;
+      color: #111827;
+    }
+ 
+    .meta-item {
+      margin-bottom: 3px;
+    }
+ 
+    .meta-label {
+      font-weight: 600;
+      color: #6b7280;
+    }
+ 
+    .content-row {
+      display: flex;
+      gap: 28px;
+      margin-top: 8px;
+    }
+ 
+    .col-left {
+      flex: 1.15;
+    }
+ 
+    .col-right {
+      flex: 1;
+    }
+ 
+    .section {
+      margin-bottom: 16px;
+    }
+ 
+    .section-emphasis {
+      border-radius: 12px;
+      border: 1px solid #e5e7eb;
+      background: #f9fafb;
+      padding: 12px 14px;
+      margin-bottom: 12px;
+    }
+ 
+    .section-emphasis h2 {
+      margin-top: 0;
+      margin-bottom: 6px;
+    }
+ 
+    ul {
+      margin-left: 16px;
+      margin-top: 6px;
+    }
+ 
+    li {
+      margin-bottom: 4px;
+    }
+ 
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      border: 1px solid #e5e7eb;
+      background: #f9fafb;
+      color: #374151;
+      margin-right: 4px;
+      margin-top: 4px;
+    }
+ 
+    .pill::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: #2563eb;
+    }
+ 
+    /* Hero image block under Key Responsibilities */
+    .hero-image {
+      margin-top: 8px;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid #e5e7eb;
+      background: #e5e7eb;
+      max-height: 230px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+ 
+    .hero-image img {
+      width: 70%;
+      height: 70%;
+      object-fit: cover;
+      display: block;
+    }
+ 
+    .diagram {
+      border-radius: 12px;
+      border: 1px solid #e5e7eb;
+      padding: 12px 14px;
+      margin-bottom: 16px;
+      background: #f9fafb;
+    }
+ 
+    .diagram-title {
+      font-size: 10px;
+      font-weight: 600;
+      color: #6b7280;
+      margin-bottom: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+    }
+ 
+    .diagram-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+    }
+ 
+    .diagram-block {
+      flex: 1;
+      border-radius: 8px;
+      padding: 8px;
+      text-align: center;
+      font-size: 11px;
+      font-weight: 600;
+      color: #111827;
+      border: 1px solid #2563eb;
+      background: #eff6ff;
+    }
+ 
+    .timeline {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 6px;
+      font-size: 10px;
+      color: #111827;
+      position: relative;
+      padding-top: 10px;
+    }
+ 
+    .timeline-line {
+      position: absolute;
+      top: 12px;
+      left: 3%;
+      right: 3%;
+      height: 1px;
+      background: #e5e7eb;
+      z-index: 0;
+    }
+ 
+    .timeline-step {
+      flex: 1;
+      text-align: center;
+      position: relative;
+      padding-top: 10px;
+    }
+ 
+    .timeline-step::before {
+      display:none;
+      content: "";
+      position: absolute;
+      top: 8px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      background: #2563eb;
+      box-shadow: 0 0 0 2px #ffffff;
+      z-index: 1;
+    }
+ 
+    .timeline-step span {
+      display: block;
+    }
+ 
+    .outcomes-strip {
+      margin-top: 18px;
+      padding-top: 12px;
+      border-top: 1px solid #e5e7eb;
+      display: flex;
+      gap: 16px;
+    }
+ 
+    .outcome {
+      flex: 1;
+      font-size: 12px;
+      border-radius: 10px;
+      padding: 10px 12px;
+      border: 1px solid #e5e7eb;
+      background: #f9fafb;
+    }
+ 
+    .outcome-title {
+      font-weight: 650;
+      margin-bottom: 4px;
+      color: #111827;
+    }
+ 
+    .badge {
+      display: inline-block;
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      padding: 2px 7px;
+      border-radius: 999px;
+      border: 1px solid #e5e7eb;
+      color: #6b7280;
+      margin-bottom: 6px;
+      background: #ffffff;
+    }
+ 
+    .badge--accent {
+      border-color: #2563eb;
+      color: #2563eb;
+    }
+ 
+    .badge--impact {
+      border-color: #0f766e;
+      color: #0f766e;
+    }
+ 
+    .badge--lead {
+      border-color: #f97316;
+      color: #f97316;
+    }
+ 
+    strong {
+      color: #111827;
+      font-weight: 600;
+    }
+ 
+    @media print {
+      body {
+        background: #ffffff;
+        padding: 0;
+      }
+      .page {
+        max-width: none;
+        margin: 0;
+        box-shadow: none;
+        border-radius: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <!-- HEADER -->
+    <div class="header-row">
+      <div class="header-left">
+        <h1>Project Iron Iris – Modular Remote Controlled Anti Drone Station</h1>
+        <p class="subtitle">
+          Student proof of concept with Kongsberg Defence &amp; Aerospace. Modular counter UAV station with AI based detection, real time tracking and non lethal engagement.
+        </p>
+        <span class="pill">Counter UAV</span>
+        <span class="pill">MOSA</span>
+        <span class="pill">Autonomous Systems</span>
+        <span class="pill">Mechanical Engineering</span>
+      </div>
+ 
+      <div class="meta-box">
+        <h3>Project Snapshot</h3>
+        <p class="meta-item"><span class="meta-label">Role:</span> Mechanical Engineer – Design &amp; Integration</p>
+        <p class="meta-item"><span class="meta-label">Team:</span> 7 students (mechanical, electronics, software)</p>
+        <p class="meta-item"><span class="meta-label">Duration:</span> ~11 weeks</p>
+        <p class="meta-item"><span class="meta-label">TRL level:</span> Early lab demonstrator (approx. TRL 4–5)</p>
+        <p class="meta-item"><span class="meta-label">Status / Next / Learning:</span> Working lab prototype → Hardening & field-like trials → CAD, multidisciplinary teamwork, prototyping.</p>
+      </div>
+    </div>
+ 
+    <!-- KEY FINDINGS / STATUS -->
+    <div class="section-emphasis" style="margin-bottom: 18px;">
+      <h2>Key Findings & Status</h2>
+      <ul>
+        <li><strong>Current status:</strong> Integrated laboratory prototype where detection, tracking and engagement run end to end on the same platform.</li>
+        <li><strong>What we have learned:</strong> The MOSA architecture with four domains (Power, Mission, Actuation, Gunhouse) actually works in practice and supports parallel development and upgrades.</li>
+        <li><strong>TRL assessment:</strong> Functioning lab prototype with hardware and software integrated; concept proven in a controlled but relevant environment (TRL 4–5).</li>
+        <li><strong>What happens next:</strong> Harden the system (mechanics, electronics, software), introduce sensor fusion and CAN based system bus, and move toward structured testing in more realistic environments (toward TRL 5–6).</li>
+      </ul>
+    </div>
+ 
+    <!-- CONTENT -->
+    <div class="content-row">
+      <!-- LEFT COLUMN -->
+      <div class="col-left">
+        <div class="section">
+          <h2>Problem & Concept</h2>
+          <p>
+            Iron Iris responds to the need for flexible systems that can detect, track and neutralise unauthorised drones in civilian and defence environments. The station is a compact, Euro pallet sized turret integrating sensing, computation and actuation in a modular platform.
+          </p>
+          <p>
+            The prototype is a technology demonstrator, not an operational weapon system. The focus is on validating the system architecture, control pipeline and MOSA principles as a step toward higher TRL in future iterations.
+          </p>
+        </div>
+ 
+        <div class="section-emphasis">
+          <h2>Mechanical Engineer – Key Responsibilities</h2>
+          <ul>
+            <li><strong>Electronics Integration:</strong> Custom mounting solutions were developed for the internal electronics (Jetson, Arduinos, DC-DC), improving space utilization, weight balance, and overall system layout.</li>
+            <li><strong>Structural Rigidity:</strong> The motor mount was implemented as a load-bearing element, and the lid was designed for tension-loading to increase torsional stiffness and improve pointing accuracy.</li>
+            <li><strong>Sensor Module Optimization:</strong> Generative design reduced the sensor holder’s mass and static torque, and a counterweight system was added to enhance rotational stability.</li>
+            <li><strong>Turret Platform Design:</strong> The rotational platform utilized a chamfered-edge profile for efficient cable routing and a geometry aligned with functional requirements.</li>
+            <li><strong>Interface &amp; Payload Optimization:</strong> All mounting interfaces were defined, and the internal layout for the sensor module and electronics suite was optimized for spatial efficiency and integration.</li>
+            <li><strong>Cooperation:</strong> Contributed directly to building the base, including assembly of the Bosch Rexroth frame and installation of the main bearing-holder assembly.</li>
+
+          </ul>
+        </div>
+ 
+        <!-- HERO IMAGE BELOW KEY RESPONSIBILITIES -->
+        <div class="hero-image">
+          <!-- Replace the src with your image filename -->
+            <img src="turret1.jpg" alt="Turret 1">
+
+        </div>
+      </div>
+ 
+      <!-- RIGHT COLUMN -->
+      <div class="col-right">
+        <div class="section">
+          <h2>System Overview</h2>
+ 
+          <div class="diagram">
+            <div class="diagram-title">High Level Architecture (MOSA)</div>
+            <div class="diagram-row">
+              <div class="diagram-block">Power System</div>
+              <div class="diagram-block">Mission System (Jetson)</div>
+            </div>
+            <div class="diagram-row" style="margin-top: 6px;">
+              <div class="diagram-block">Actuation</div>
+              <div class="diagram-block">Gunhouse</div>
+            </div>
+          </div>
+ 
+          <ul>
+            <li><strong>Mission system:</strong> NVIDIA Jetson Orin AGX (Ubuntu/JetPack) with YOLO based drone detection, OpenCV video pipeline and manual/semi autonomous control modes.</li>
+            <li><strong>Sensing &amp; tracking:</strong> 4K RGB camera as primary sensor; architecture prepared for LiDAR and acoustic modules; designed for 2–100 m envelope with sub degree angular accuracy and ≈1 s response time.</li>
+            <li><strong>Actuation &amp; structure:</strong> Pan/tilt turret on Bosch Rexroth T slot aluminium frame, Euro pallet footprint (1200 × 800 mm), continuous 360° rotation via multi circuit slip ring.</li>
+            <li><strong>Power &amp; control:</strong> 24 V DC architecture with separated PSUs for compute and motors, peak loads in the tens of amps and clear separation of high power and sensitive electronics.</li>
+            <li><strong>Engagement concept:</strong> Non lethal engagement using low impact projectiles or a 450 nm laser concept to disrupt drone vision and demonstrate defeat system integration at prototype level.</li>
+          </ul>
+        </div>
+ 
+        <div class="section">
+          <h2>Process & Methods</h2>
+          <ul>
+            <li><strong>Concept Development:</strong> Sketched multiple frame and pan architectures; down-selected using manufacturability, stiffness and modularity criteria.</li>
+            <li><strong>CAD &amp; Simulation:</strong> 3D models for interference checks, mounting patterns and cable routing, supported by basic hand calculations for torque capacity and deflection.</li>
+            <li><strong>Prototype Manufacturing:</strong> Saw-cut profiles, 3D-printed brackets and laser-cut plates were used to accelerate iteration.</li>
+            <li><strong>Assembly Trials:</strong> Incremental builds verified fit, alignment and service access prior to electronics integration.</li>
+            <li><strong>Design for Upgrade:</strong> Standardised hole patterns and spare mounting faces enable future actuators, covers and high-data-rate slip rings.</li>
+
+          </ul>
+ 
+          <div class="diagram" style="margin-top: 12px;">
+            <div class="diagram-title">11 Week Project Timeline</div>
+            <div class="timeline">
+              <div class="timeline-line"></div>
+              <div class="timeline-step">
+                <span>Initiation &amp;</span>
+                <span>Economics</span>
+              </div>
+              <div class="timeline-step">
+                <span>Concept</span>
+                <span>Development</span>
+              </div>
+              <div class="timeline-step">
+                <span>Detailed</span>
+                <span>Engineering</span>
+              </div>
+              <div class="timeline-step">
+                <span>Integration &amp;</span>
+                <span>Testing</span>
+              </div>
+              <div class="timeline-step">
+                <span>Demo &amp;</span>
+                <span>Review</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+ 
+    <!-- OUTCOMES / WHAT WE LEARNED -->
+    <div class="outcomes-strip">
+      <div class="outcome">
+        <div class="badge badge--accent">Status</div>
+        <div class="outcome-title">Where We Are Now</div>
+        <p>
+          Integrated lab prototype with a working detection to tracking pipeline and modular architecture in real time, corresponding to an early system level validation in a relevant environment (TRL ~4–5).
+        </p>
+      </div>
+      <div class="outcome">
+        <div class="badge badge--impact">Next</div>
+        <div class="outcome-title">What Happens Next</div>
+        <p>
+          Harden mechanics.electronics, sensor fusion, use production-ready materials, upgrade slip rings, and run trials for vibration, backlash, and pointing accuracy (TRL 5–6).
+      </div>
+      <div class="outcome">
+        <div class="badge badge--lead">Learning</div>
+        <div class="outcome-title">What We Have Learned</div>
+        <p>
+          I learned to apply CAD and teamwork in real engineering, use a modular frame and slip-ring pan for rapid iteration, and advance a counter-UAV concept to prototype with TRL experience.
+        </p>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
+
